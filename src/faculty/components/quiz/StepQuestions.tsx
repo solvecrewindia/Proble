@@ -39,7 +39,7 @@ export function StepQuestions({ questions, setQuestions, quizId, quizData, data,
     const isOriginals = qMeta.type === 'originals' || qMeta.settings?.category?.toUpperCase() === 'ORIGINALS' || qMeta.settings?.category?.toUpperCase() === 'PROBLE ORIGINALS';
     const useKeywords = Boolean(qMeta.settings?.useKeywords);
     const isAiEvaluationMode = isOriginals && !useKeywords;
-    const isLiveCoding = Boolean(qMeta.settings?.setsConfig?.enabled) || Boolean(qMeta.settings?.isCodingTest);
+    const isLiveCoding = Boolean(qMeta.settings?.isCodingTest);
     const { user } = useAuth();
     // ML Coding toggle is only shown to faculty with an @srmist.edu.in email
     const isSrmFaculty = (user?.email || '').toLowerCase().endsWith('@srmist.edu.in');
@@ -56,7 +56,7 @@ export function StepQuestions({ questions, setQuestions, quizId, quizData, data,
         ? forcedCodeMode 
         : (activeType === 'code' || (Array.isArray(questions) && questions.some((q: any) => q.type === 'code')) || Boolean(qMeta.settings?.isCodingTest));
     const setsConfig = qMeta.settings?.setsConfig || {};
-    const setsEnabled = setsConfig.enabled ?? true;
+    const setsEnabled = setsConfig.enabled ?? false;
     const questionsPerStudent = Number(setsConfig.questionsPerStudent) > 0 ? Number(setsConfig.questionsPerStudent) : 2;
     const totalCodeQuestions = questions.length > 0 ? questions.length : (Number(setsConfig.totalQuestions) > 0 ? Number(setsConfig.totalQuestions) : 10);
     const rawEmails = typeof setsConfig.rawEmails === 'string' ? setsConfig.rawEmails : '';
@@ -148,10 +148,10 @@ export function StepQuestions({ questions, setQuestions, quizId, quizData, data,
 
     // Auto sync total questions with actual questions count
     useEffect(() => {
-        if (questions.length > 0 && isCodeMode && questions.length !== setsConfig.totalQuestions) {
+        if (questions.length > 0 && setsEnabled && questions.length !== setsConfig.totalQuestions) {
             updateSets({ totalQuestions: questions.length });
         }
-    }, [questions.length, isCodeMode]);
+    }, [questions.length, setsEnabled]);
 
     const filteredMappings = useMemo(() => {
         if (!searchTerm.trim()) return computedMappings;
@@ -1243,12 +1243,12 @@ if __name__ == '__main__':
                             className={cn(
                                 "px-3 py-1 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5",
                                 isCodeMode 
-                                    ? "bg-emerald-600 text-white shadow-sm" 
-                                    : "text-muted hover:text-emerald-600 dark:hover:text-emerald-400"
+                                    ? "bg-primary text-white shadow-sm" 
+                                    : "text-muted hover:text-primary"
                             )}
                         >
                             <Code2 className="w-3.5 h-3.5" />
-                            ML Coding
+                            Coding
                         </button>
                         )}
                     </div>
@@ -1322,68 +1322,54 @@ if __name__ == '__main__':
                 view === 'import' ? (
                     isCodeMode ? (
                         /* CODE QUESTIONS BULK IMPORT VIEW */
-                        <div className="space-y-8 animate-in fade-in duration-300">
+                        <div className="space-y-6 animate-in fade-in duration-300">
                             {/* Code Header and Template Download */}
-                            <div className="p-6 rounded-2xl border-2 border-emerald-500/20 bg-emerald-500/5 dark:bg-emerald-500/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                                <div className="flex items-start gap-3">
-                                    <div className="p-2.5 rounded-xl bg-emerald-500 text-white shadow-md">
-                                        <Code2 className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-base font-bold text-text flex items-center gap-2">
-                                            Bulk Import Code Questions (.xlsx)
-                                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-                                                Excel Format
-                                            </span>
-                                        </h3>
-                                        <p className="text-xs text-muted mt-0.5">
-                                            Upload an Excel file with Question, Starter Code, and test case inputs & outputs.
-                                        </p>
-                                    </div>
+                            <div className="p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                                <div>
+                                    <h3 className="text-base font-bold text-text">
+                                        Bulk Import Code Questions (.xlsx)
+                                    </h3>
+                                    <p className="text-xs text-muted mt-0.5">
+                                        Upload an Excel file with Question, Starter Code, and test case inputs & outputs.
+                                    </p>
                                 </div>
 
                                 <Button
                                     type="button"
+                                    variant="outline"
                                     onClick={downloadCodeTemplate}
-                                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs h-9 px-3.5 gap-2 shadow-sm shrink-0"
+                                    className="text-xs h-9 px-3.5 gap-2 shrink-0"
                                 >
                                     <Download className="w-4 h-4" />
-                                    Download Code Template (.xlsx)
+                                    Download Template (.xlsx)
                                 </Button>
                             </div>
 
                             {/* Code Excel Dropzone */}
-                            <div className="space-y-2">
-                                <h3 className="text-sm font-medium text-text flex items-center gap-2">
-                                    <FileSpreadsheet className="w-4 h-4 text-emerald-500" />
-                                    Upload Code Question Sheet (.xlsx)
-                                </h3>
-                                <div {...getCodeExcelRootProps()} className={cn(
-                                    "border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-all",
-                                    isCodeExcelDragActive ? "border-emerald-500 bg-emerald-500/10" : "border-neutral-300 dark:border-neutral-600 hover:border-emerald-500",
-                                    error ? "border-red-300 bg-red-50 dark:bg-red-950/20" : "",
-                                    isProcessing ? "pointer-events-none opacity-50" : ""
-                                )}>
-                                    <input {...getCodeExcelInputProps()} />
+                            <div {...getCodeExcelRootProps()} className={cn(
+                                "border border-dashed rounded-xl p-10 text-center cursor-pointer transition-colors bg-surface",
+                                isCodeExcelDragActive ? "border-primary bg-primary/5" : "border-neutral-300 dark:border-neutral-700 hover:border-primary",
+                                error ? "border-red-300 bg-red-50 dark:bg-red-950/20" : "",
+                                isProcessing ? "pointer-events-none opacity-50" : ""
+                            )}>
+                                <input {...getCodeExcelInputProps()} />
 
-                                    {isProcessing ? (
-                                        <div className="flex flex-col items-center">
-                                            <Loader2 className="h-12 w-12 text-emerald-500 animate-spin mb-4" />
-                                            <p className="text-lg font-medium text-text">Processing Code Questions...</p>
-                                            <p className="text-sm text-emerald-600 dark:text-emerald-400 mt-2">{importStatus}</p>
-                                        </div>
-                                    ) : (
-                                        <>
-                                            <FileSpreadsheet className={cn("mx-auto h-12 w-12 mb-4", error ? "text-red-400" : "text-emerald-500")} />
-                                            <p className="text-lg font-bold text-text">
-                                                {isCodeExcelDragActive ? "Drop Excel file here" : "Drag & drop Code Questions Excel here"}
-                                            </p>
-                                            <p className="text-xs text-muted mt-2">
-                                                Click to browse file • Supports multiple test cases per challenge
-                                            </p>
-                                        </>
-                                    )}
-                                </div>
+                                {isProcessing ? (
+                                    <div className="flex flex-col items-center">
+                                        <Loader2 className="h-8 w-8 text-primary animate-spin mb-3" />
+                                        <p className="text-base font-medium text-text">Processing Code Questions...</p>
+                                        <p className="text-xs text-muted mt-1">{importStatus}</p>
+                                    </div>
+                                ) : (
+                                    <>
+                                        <p className="text-base font-semibold text-text">
+                                            {isCodeExcelDragActive ? "Drop Excel file here" : "Drag & drop Code Questions Excel here"}
+                                        </p>
+                                        <p className="text-xs text-muted mt-1.5">
+                                            Click to browse (.xlsx) • Supports multiple test cases per challenge
+                                        </p>
+                                    </>
+                                )}
                             </div>
 
                             {error && (
@@ -1394,22 +1380,10 @@ if __name__ == '__main__':
                             )}
 
                             {/* Required Columns Guide Table */}
-                            <div className="bg-surface p-5 rounded-2xl border border-neutral-200 dark:border-neutral-700 space-y-3">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="text-sm font-bold text-text">Expected Excel Columns</h4>
-                                        <p className="text-xs text-muted">Each row becomes a Python code challenge with its test cases.</p>
-                                    </div>
-                                    <Button
-                                        type="button"
-                                        variant="outline"
-                                        size="sm"
-                                        onClick={downloadCodeTemplate}
-                                        className="text-xs h-7 px-2.5 gap-1.5 text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/10"
-                                    >
-                                        <Download className="h-3.5 w-3.5" />
-                                        Sample Template
-                                    </Button>
+                            <div className="bg-surface p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 space-y-3">
+                                <div>
+                                    <h4 className="text-sm font-bold text-text">Expected Excel Columns</h4>
+                                    <p className="text-xs text-muted">Each row becomes a code challenge with its test cases.</p>
                                 </div>
 
                                 <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-700">
@@ -2161,31 +2135,20 @@ if __name__ == '__main__':
                             </div>
                         </div>
 
-                        {/* QUESTION SETS (CODING TEST) SECTION IN STEP 3 */}
-                        {isCodeMode && (
-                            <div className="mt-8 pt-6 border-t-2 border-neutral-200 dark:border-neutral-800 space-y-6">
-                                <div className="p-6 rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/5 via-surface to-surface dark:from-primary/10 dark:via-surface dark:to-surface shadow-sm space-y-6">
+                        {/* QUESTION SETS SECTION IN STEP 3 */}
+                        <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 space-y-6">
+                                <div className="p-6 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-surface shadow-sm space-y-6">
                                     {/* Section Header */}
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-700/60">
-                                        <div className="flex items-start gap-3">
-                                            <div className="p-2.5 rounded-xl bg-primary text-white shadow-md">
-                                                <Layers className="w-6 h-6" />
-                                            </div>
-                                            <div>
-                                                <div className="flex items-center gap-2.5">
-                                                    <h3 className="text-lg font-bold text-text">Question Sets (Coding Test)</h3>
-                                                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-primary/20 text-primary border border-primary/30 flex items-center gap-1">
-                                                        <Code2 className="w-3 h-3" /> ML Coding Enabled
-                                                    </span>
-                                                </div>
-                                                <p className="text-xs text-muted mt-0.5">
-                                                    Divide questions into sets. Student 1 gets Q1–Q2, Student 2 gets Q3–Q4, etc.
-                                                </p>
-                                            </div>
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+                                        <div>
+                                            <h3 className="text-lg font-bold text-text">Question Sets</h3>
+                                            <p className="text-xs text-muted mt-0.5">
+                                                Divide questions into sets. Student 1 gets Q1–Q2, Student 2 gets Q3–Q4, etc.
+                                            </p>
                                         </div>
 
-                                        <div className="flex items-center gap-3 bg-background dark:bg-neutral-800 p-2 px-3.5 rounded-xl border border-neutral-200 dark:border-neutral-700 shrink-0">
-                                            <span className="text-xs font-bold text-text">Enable Sets</span>
+                                        <div className="flex items-center gap-3 shrink-0">
+                                            <span className="text-xs font-semibold text-text">Enable Sets</span>
                                             <label className="relative inline-flex items-center cursor-pointer">
                                                 <input
                                                     type="checkbox"
@@ -2193,7 +2156,7 @@ if __name__ == '__main__':
                                                     onChange={(e) => updateSets({ enabled: e.target.checked })}
                                                     className="sr-only peer"
                                                 />
-                                                <div className="w-11 h-6 bg-neutral-300 peer-focus:outline-none rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                                <div className="w-10 h-5 bg-neutral-300 peer-focus:outline-none rounded-full peer dark:bg-neutral-700 peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
                                             </label>
                                         </div>
                                     </div>
@@ -2204,9 +2167,8 @@ if __name__ == '__main__':
                                             <div className="grid md:grid-cols-2 gap-6">
                                                 
                                                 {/* BOX 1: DIVIDE THE QUESTIONS */}
-                                                <div className="p-5 rounded-xl bg-surface border border-neutral-200 dark:border-neutral-700 space-y-4 shadow-sm">
-                                                    <div className="flex items-center gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-700">
-                                                        <ListOrdered className="w-4 h-4 text-primary" />
+                                                <div className="p-5 rounded-xl bg-background border border-neutral-200 dark:border-neutral-800 space-y-4">
+                                                    <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800">
                                                         <h4 className="text-sm font-bold text-text">1. Divide the Questions</h4>
                                                     </div>
 
@@ -2273,9 +2235,8 @@ if __name__ == '__main__':
                                                         </div>
 
                                                         {/* Calculated Math Banner */}
-                                                        <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 text-xs space-y-1">
-                                                            <p className="font-bold text-primary flex items-center gap-1.5">
-                                                                <Sparkles className="w-3.5 h-3.5" />
+                                                        <div className="p-3 rounded-lg bg-surface border border-neutral-200 dark:border-neutral-800 text-xs space-y-1">
+                                                            <p className="font-semibold text-text">
                                                                 {totalCodeQuestions} Questions ÷ {questionsPerStudent} per Student = {numSets} Sets Created
                                                             </p>
                                                             <p className="text-[11px] text-muted leading-tight">
@@ -2286,17 +2247,14 @@ if __name__ == '__main__':
                                                 </div>
 
                                                 {/* BOX 2: ADD THE EMAIL AS TEXT */}
-                                                <div className="p-5 rounded-xl bg-surface border border-neutral-200 dark:border-neutral-700 space-y-4 shadow-sm flex flex-col">
-                                                    <div className="flex items-center justify-between pb-2 border-b border-neutral-200 dark:border-neutral-700">
-                                                        <div className="flex items-center gap-2">
-                                                            <Mail className="w-4 h-4 text-primary" />
-                                                            <h4 className="text-sm font-bold text-text">2. Add Student Emails</h4>
-                                                        </div>
+                                                <div className="p-5 rounded-xl bg-background border border-neutral-200 dark:border-neutral-800 space-y-4 flex flex-col">
+                                                    <div className="flex items-center justify-between pb-2 border-b border-neutral-200 dark:border-neutral-800">
+                                                        <h4 className="text-sm font-bold text-text">2. Add Student Emails</h4>
                                                         <span className={cn(
-                                                            "px-2 py-0.5 rounded-full text-xs font-bold font-mono",
+                                                            "px-2 py-0.5 rounded-md text-xs font-semibold font-mono",
                                                             extractedEmails.length > 0 
-                                                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" 
-                                                                : "bg-neutral-100 dark:bg-neutral-800 text-muted"
+                                                                ? "bg-primary/10 text-primary" 
+                                                                : "bg-surface text-muted border border-neutral-200 dark:border-neutral-800"
                                                         )}>
                                                             {extractedEmails.length} student{extractedEmails.length === 1 ? '' : 's'}
                                                         </span>
@@ -2451,7 +2409,6 @@ if __name__ == '__main__':
                                     )}
                                 </div>
                             </div>
-                        )}
                     </div>
                 )
             }

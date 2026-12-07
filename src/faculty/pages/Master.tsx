@@ -8,6 +8,7 @@ import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../shared/context/AuthContext';
 import type { Quiz } from '../types';
 import { QRCodeModal } from '../components/quiz/QRCodeModal';
+import FullScreenLoader from '../../shared/components/FullScreenLoader';
 
 export default function Master() {
     const navigate = useNavigate();
@@ -385,7 +386,7 @@ export default function Master() {
         return getStatus(quiz) === activeTab;
     });
 
-    if (loading) return <div className="p-8 text-center">Loading master tests...</div>;
+    if (loading) return <FullScreenLoader />;
 
     return (
         <div className="space-y-6 relative">
@@ -519,45 +520,46 @@ export default function Master() {
                     </div>
                 ) : (
                     filteredQuizzes.map(quiz => (
-                        <Card key={quiz.id} className="border-l-4 border-l-green-500 bg-surface border-neutral-300 dark:border-neutral-600">
+                        <Card key={quiz.id} className="bg-surface border border-neutral-200/80 dark:border-neutral-800 rounded-xl shadow-sm">
                             <CardContent className="p-6">
-                                <div className="flex justify-between items-start">
-                                    <div>
-                                        <div className="flex items-center gap-2 mb-1">
-                                            {quiz.status === 'paused' ? (
-                                                <Badge variant="warning" className="animate-pulse">Paused</Badge>
-                                            ) : (
-                                                <Badge variant="success" className="animate-pulse">Live Now</Badge>
+                                <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+                                    <div className="space-y-1.5">
+                                        <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                            <span className={`font-semibold ${quiz.status === 'paused' ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                                                {quiz.status === 'paused' ? 'Paused' : 'Live'}
+                                            </span>
+                                            <span>•</span>
+                                            <span>Created {new Date(quiz.createdAt || (quiz as any).created_at).toLocaleDateString()}</span>
+                                            {quiz.settings?.allowedDomain && (
+                                                <>
+                                                    <span>•</span>
+                                                    <span>{quiz.settings.allowedDomain}</span>
+                                                </>
                                             )}
-                                            <span className="text-xs text-muted">Created {new Date(quiz.createdAt || (quiz as any).created_at).toLocaleDateString()}</span>
                                         </div>
-                                        <h3 className="text-xl font-bold text-text">{quiz.title}</h3>
+                                        <h3 className="text-lg font-display font-bold text-text">{quiz.title}</h3>
 
-                                        <p className="text-sm text-muted flex items-center gap-2">
-                                            Code: <span className="font-mono font-bold text-text bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">{quiz.accessCode || (quiz as any).code}</span>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyCode(quiz.accessCode || (quiz as any).code || '')}>
-                                                <Copy className="h-3 w-3" />
+                                        <div className="text-sm text-muted flex items-center gap-1.5">
+                                            <span>Code:</span>
+                                            <span className="font-mono font-semibold text-text bg-background border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded text-xs">
+                                                {quiz.accessCode || (quiz as any).code}
+                                            </span>
+                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyCode(quiz.accessCode || (quiz as any).code || '')} title="Copy Code">
+                                                <Copy className="h-3.5 w-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1" onClick={() => copyLink(quiz.accessCode || (quiz as any).code || '')} title="Copy Direct Link">
-                                                <LinkIcon className="h-3 w-3" />
+                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyLink(quiz.accessCode || (quiz as any).code || '')} title="Copy Direct Link">
+                                                <LinkIcon className="h-3.5 w-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1 text-primary" onClick={() => handleShowQRCode(quiz.accessCode || (quiz as any).code || '')} title="Show QR Code">
-                                                <QrCode className="h-3 w-3" />
+                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-primary" onClick={() => handleShowQRCode(quiz.accessCode || (quiz as any).code || '')} title="Show QR Code">
+                                                <QrCode className="h-3.5 w-3.5" />
                                             </Button>
-                                        </p>
-
-                                        {/* Organization Badge */}
-                                        {quiz.settings?.allowedDomain && (
-                                            <div className="flex items-center mt-2 px-2 py-1 w-fit rounded-full bg-blue-500/10 text-xs font-medium text-blue-600 dark:text-blue-400 border border-blue-500/20">
-                                                <span>Restricted to: {quiz.settings.allowedDomain}</span>
-                                            </div>
-                                        )}
+                                        </div>
                                     </div>
-                                    <div className="flex gap-2">
-                                        <Button variant="outline" onClick={() => fetchResults(quiz.id)}>
+                                    <div className="flex flex-wrap gap-2">
+                                        <Button variant="outline" size="sm" onClick={() => fetchResults(quiz.id)}>
                                             View Results
                                         </Button>
-                                        <Button variant="outline" onClick={() => navigate(`/faculty/quizzes/${quiz.id}/edit`)}>
+                                        <Button variant="outline" size="sm" onClick={() => navigate(`/faculty/quizzes/${quiz.id}/edit`)}>
                                             <Edit className="h-4 w-4" />
                                         </Button>
 
@@ -566,7 +568,8 @@ export default function Master() {
                                                 {quiz.status === 'paused' ? (
                                                     <Button
                                                         variant="outline"
-                                                        className="border-yellow-500 text-yellow-600 hover:bg-yellow-50"
+                                                        size="sm"
+                                                        className="text-amber-600 dark:text-amber-400"
                                                         onClick={() => resumeTest(quiz.id)}
                                                     >
                                                         Resume
@@ -574,7 +577,8 @@ export default function Master() {
                                                 ) : (
                                                     <Button
                                                         variant="outline"
-                                                        className="border-yellow-500 text-yellow-600 hover:bg-yellow-50"
+                                                        size="sm"
+                                                        className="text-amber-600 dark:text-amber-400"
                                                         onClick={() => pauseTest(quiz.id)}
                                                     >
                                                         Pause
@@ -583,7 +587,8 @@ export default function Master() {
 
                                                 <Button
                                                     variant="outline"
-                                                    className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 border-red-200"
+                                                    size="sm"
+                                                    className="text-red-500 hover:text-red-600"
                                                     onClick={() => endTest(quiz.id)}
                                                 >
                                                     End Test
@@ -593,17 +598,17 @@ export default function Master() {
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                                    <div className="bg-background p-3 rounded-lg border border-neutral-300 dark:border-neutral-600">
-                                        <div className="text-2xl font-bold text-text">{activeStudents[quiz.id] || 0}</div>
+                                <div className="grid grid-cols-3 gap-4 mt-5 pt-4 border-t border-neutral-200/80 dark:border-neutral-800">
+                                    <div>
+                                        <div className="text-xl font-display font-bold text-text">{activeStudents[quiz.id] || 0}</div>
                                         <div className="text-xs text-muted">Active Students</div>
                                     </div>
-                                    <div className="bg-background p-3 rounded-lg border border-neutral-300 dark:border-neutral-600">
-                                        <div className="text-2xl font-bold text-red-500">-</div>
+                                    <div>
+                                        <div className="text-xl font-display font-bold text-text">-</div>
                                         <div className="text-xs text-muted">Flagged Incidents</div>
                                     </div>
-                                    <div className="bg-background p-3 rounded-lg border border-neutral-300 dark:border-neutral-600">
-                                        <div className="text-2xl font-bold text-text">
+                                    <div>
+                                        <div className="text-xl font-display font-bold text-text">
                                             {stats[quiz.id]?.avgProgress ? `${stats[quiz.id].avgProgress.toFixed(1)}%` : '0%'}
                                         </div>
                                         <div className="text-xs text-muted">Avg. Progress</div>

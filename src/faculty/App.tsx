@@ -4,7 +4,6 @@ import { AuthProvider } from './context/AuthContext';
 import { Layout } from './components/layout/Layout';
 import { HeaderOnlyLayout } from './components/layout/HeaderOnlyLayout';
 import Login from './pages/Login';
-import Dashboard from './pages/Dashboard';
 import Analytics from './pages/Analytics';
 import Profile from './pages/Profile';
 import ProfileSettings from '../shared/pages/ProfileSettings';
@@ -32,14 +31,14 @@ function FacultyApp() {
 
         <Route path="/" element={<Layout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
+          <Route path="dashboard" element={<Analytics />} />
 
-          <Route path="global" element={<Global />} />
+          {/* <Route path="global" element={<Global />} /> */}
           <Route path="master" element={<Master />} />
           <Route path="live" element={<LiveTests />} />
           <Route path="live/:id/lobby" element={<LiveLobby />} />
           <Route path="live/:id/host" element={<LiveController />} />
-          <Route path="analytics" element={<Analytics />} />
+          <Route path="analytics" element={<Navigate to="/faculty/dashboard" replace />} />
           <Route path="profile" element={<Profile />} />
 
           {/* Quiz Creation & Management */}

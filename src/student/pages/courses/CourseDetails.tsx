@@ -355,6 +355,7 @@ const QuizDetails = () => {
                     {/* Mock Test Card */}
                     {(() => {
                         const isMaster = quiz.type === 'master';
+                        const hasReadContent = Boolean(quiz.settings?.readContent);
                         const startTime = quiz.settings?.scheduledAt ? new Date(quiz.settings.scheduledAt) : null;
                         const isNotStartedYet = startTime && new Date() < startTime;
                         
@@ -366,7 +367,7 @@ const QuizDetails = () => {
                                     if (preventRetake) return;
                                     if (!isNotStartedYet) navigate(`/student/test/${id}`);
                                 }}
-                                className={`group relative bg-surface border rounded-3xl p-8 transition-all duration-500 overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both ${isMaster || isPlacement ? 'md:col-span-2' : ''} ${
+                                className={`group relative bg-surface border rounded-3xl p-8 transition-all duration-500 overflow-hidden animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300 fill-mode-both ${isMaster || isPlacement || !hasReadContent ? 'md:col-span-2' : ''} ${
                                     preventRetake 
                                         ? 'border-emerald-500/30 bg-emerald-950/10 cursor-not-allowed opacity-90 shadow-lg shadow-emerald-500/5' 
                                         : isNotStartedYet 

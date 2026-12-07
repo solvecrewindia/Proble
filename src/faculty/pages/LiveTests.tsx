@@ -328,55 +328,53 @@ export default function LiveTests() {
             ) : (
                 <div className="grid gap-4">
                     {filteredQuizzes.map(quiz => (
-                        <Card key={quiz.id} className="bg-surface hover:border-primary/50 transition-colors">
-                            <CardContent className="p-6 flex items-center justify-between">
-                                <div>
-                                    <h3 className="text-lg font-bold text-text">{quiz.title}</h3>
-                                    <div className="flex items-center gap-4 text-sm text-muted mt-1">
-                                        <span className="flex items-center">
-                                            <Save className="w-4 h-4 mr-1" />
-                                            {new Date(quiz.createdAt || (quiz as any).created_at).toLocaleDateString()}
-                                        </span>
+                        <Card key={quiz.id} className="bg-surface border border-neutral-200/80 dark:border-neutral-800 rounded-xl shadow-sm">
+                            <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="space-y-1.5">
+                                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                                        <span>Created {new Date(quiz.createdAt || (quiz as any).created_at).toLocaleDateString()}</span>
                                         {quiz.settings?.timePerQuestion && (
-                                            <span className="flex items-center">
-                                                <Clock className="w-4 h-4 mr-1" />
-                                                {quiz.settings.timePerQuestion}s / question
-                                            </span>
+                                            <>
+                                                <span>•</span>
+                                                <span>{quiz.settings.timePerQuestion}s / question</span>
+                                            </>
                                         )}
-                                        <div className="flex items-center gap-2">
-                                            <span className="bg-primary/10 text-primary px-2 py-0.5 rounded text-xs font-medium uppercase font-mono">
-                                                {(quiz as any).code || quiz.accessCode || 'NO CODE'}
-                                            </span>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyCode(quiz.accessCode || (quiz as any).code || '')} title="Copy Code">
-                                                <Copy className="h-3 w-3" />
-                                            </Button>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1" onClick={() => copyLink(quiz.accessCode || (quiz as any).code || '')} title="Copy Direct Link">
-                                                <LinkIcon className="h-3 w-3" />
-                                            </Button>
-                                            <Button variant="ghost" size="sm" className="h-6 w-6 p-0 ml-1 text-primary" onClick={() => handleShowQRCode(quiz.accessCode || (quiz as any).code || '')} title="Show QR Code">
-                                                <QrCode className="h-3 w-3" />
-                                            </Button>
-                                        </div>
+                                    </div>
+                                    <h3 className="text-lg font-display font-bold text-text">{quiz.title}</h3>
+                                    <div className="text-sm text-muted flex items-center gap-1.5">
+                                        <span>Code:</span>
+                                        <span className="font-mono font-semibold text-text bg-background border border-neutral-200 dark:border-neutral-800 px-2 py-0.5 rounded text-xs uppercase">
+                                            {(quiz as any).code || quiz.accessCode || 'NO CODE'}
+                                        </span>
+                                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyCode(quiz.accessCode || (quiz as any).code || '')} title="Copy Code">
+                                            <Copy className="h-3.5 w-3.5" />
+                                        </Button>
+                                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0" onClick={() => copyLink(quiz.accessCode || (quiz as any).code || '')} title="Copy Direct Link">
+                                            <LinkIcon className="h-3.5 w-3.5" />
+                                        </Button>
+                                        <Button variant="ghost" size="sm" className="h-6 w-6 p-0 text-primary" onClick={() => handleShowQRCode(quiz.accessCode || (quiz as any).code || '')} title="Show QR Code">
+                                            <QrCode className="h-3.5 w-3.5" />
+                                        </Button>
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-3">
+                                <div className="flex flex-wrap items-center gap-2">
                                     <Button
                                         size="sm"
                                         onClick={() => navigate(`/faculty/live/${quiz.id}/lobby`)}
-                                        className="bg-green-600 hover:bg-green-700 text-white"
+                                        className="rounded-lg bg-primary hover:bg-primary/90 text-white"
                                     >
-                                        <Play className="w-4 h-4 mr-2" /> Start Now
+                                        Start Now
                                     </Button>
-                                    <Button variant="outline" size="sm" onClick={() => fetchResults(quiz.id)}>
+                                    <Button variant="outline" size="sm" className="rounded-lg" onClick={() => fetchResults(quiz.id)}>
                                         Results
                                     </Button>
-                                    <Button variant="outline" size="sm" onClick={() => navigate(`/faculty/quizzes/${quiz.id}/edit`)}>
+                                    <Button variant="outline" size="sm" className="rounded-lg" onClick={() => navigate(`/faculty/quizzes/${quiz.id}/edit`)}>
                                         Edit
                                     </Button>
                                     <Button
                                         variant="ghost"
                                         size="sm"
-                                        className="text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-900/20"
+                                        className="rounded-lg text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
                                         onClick={() => handleDelete(quiz.id)}
                                         title="Delete Quiz"
                                     >

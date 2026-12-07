@@ -86,72 +86,82 @@ export function StepMetadata({ data, update }: any) {
                 )}
 
                 {/* Toggles configuration */}
-                <div className="flex flex-wrap gap-6 items-center">
-                    {/* Allow Retakes - Only for Global Tests */}
-                    {data.type !== 'master' && (
-                        <label className="flex items-center space-x-2 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                checked={data.settings?.allowRetake || false}
-                                onChange={(e) => update({
-                                    settings: { ...data.settings, allowRetake: e.target.checked }
+                <div className="pt-2 space-y-3">
+                    <label className="block text-sm font-medium text-text">Assessment Options</label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {/* Allow Retakes - Only for Global Tests */}
+                        {data.type !== 'master' && (
+                            <button
+                                type="button"
+                                onClick={() => update({
+                                    settings: { ...data.settings, allowRetake: !(data.settings?.allowRetake || false) }
                                 })}
-                                className="w-4 h-4 rounded border-neutral-300 dark:border-neutral-600 bg-background text-primary focus:ring-primary"
-                            />
-                            <span className="text-sm font-medium text-text">Allow Retakes</span>
-                        </label>
-                    )}
-
-                    <label className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                            type="checkbox"
-                            checked={data.settings?.showPercentage ?? true}
-                            onChange={(e) => update({
-                                settings: { ...data.settings, showPercentage: e.target.checked }
-                            })}
-                            className="w-4 h-4 rounded border-neutral-300 dark:border-neutral-600 bg-background text-primary focus:ring-primary"
-                        />
-                        <span className="text-sm font-medium text-text">Show Score/Percentage</span>
-                    </label>
-
-                    <label className="flex items-center space-x-2 cursor-pointer">
-                        <input
-                            type="checkbox"
-                            checked={data.settings?.showAnswers ?? true}
-                            onChange={(e) => update({
-                                settings: { ...data.settings, showAnswers: e.target.checked }
-                            })}
-                            className="w-4 h-4 rounded border-neutral-300 dark:border-neutral-600 bg-background text-primary focus:ring-primary"
-                        />
-                        <span className="text-sm font-medium text-text">Show Correct Answers</span>
-                    </label>
-
-                    {/* Organization Restriction */}
-                    <div className="space-y-2">
-                        <label className="flex items-center space-x-2 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                checked={!!data.settings?.allowedDomain}
-                                onChange={(e) => {
-                                    if (!e.target.checked) {
-                                        update({ settings: { ...data.settings, allowedDomain: null } });
-                                    } else {
-                                        update({ settings: { ...data.settings, allowedDomain: 'srmist.edu.in' } });
-                                    }
-                                }}
-                                className="w-4 h-4 rounded border-neutral-300 dark:border-neutral-600 bg-background text-primary focus:ring-primary"
-                            />
-                            <span className="text-sm font-medium text-text">Restrict to Organization</span>
-                        </label>
-
-                        {data.settings?.allowedDomain && (
-                            <div className="ml-6 py-2 px-3 bg-blue-500/10 border border-blue-500/20 rounded-lg animate-in slide-in-from-top-2 duration-200">
-                                <p className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                                    Restricted to: <span className="font-bold">srmist.edu.in</span>
-                                </p>
-                                <p className="text-xs text-muted mt-1">Only students with an institutional SRMIST email can join.</p>
-                            </div>
+                                className="flex items-center justify-between p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-background hover:border-primary/40 transition-colors text-left"
+                            >
+                                <div>
+                                    <p className="text-sm font-medium text-text">Allow Retakes</p>
+                                    <p className="text-xs text-muted">Students can attempt multiple times</p>
+                                </div>
+                                <div className={`w-9 h-5 rounded-full relative transition-colors shrink-0 ${data.settings?.allowRetake ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                                    <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full shadow-sm transition-transform ${data.settings?.allowRetake ? 'translate-x-4' : 'translate-x-0'}`} />
+                                </div>
+                            </button>
                         )}
+
+                        <button
+                            type="button"
+                            onClick={() => update({
+                                settings: { ...data.settings, showPercentage: !(data.settings?.showPercentage ?? true) }
+                            })}
+                            className="flex items-center justify-between p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-background hover:border-primary/40 transition-colors text-left"
+                        >
+                            <div>
+                                <p className="text-sm font-medium text-text">Show Score</p>
+                                <p className="text-xs text-muted">Display percentage after submission</p>
+                            </div>
+                            <div className={`w-9 h-5 rounded-full relative transition-colors shrink-0 ${(data.settings?.showPercentage ?? true) ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                                <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full shadow-sm transition-transform ${(data.settings?.showPercentage ?? true) ? 'translate-x-4' : 'translate-x-0'}`} />
+                            </div>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => update({
+                                settings: { ...data.settings, showAnswers: !(data.settings?.showAnswers ?? true) }
+                            })}
+                            className="flex items-center justify-between p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-background hover:border-primary/40 transition-colors text-left"
+                        >
+                            <div>
+                                <p className="text-sm font-medium text-text">Show Correct Answers</p>
+                                <p className="text-xs text-muted">Include answer key in review</p>
+                            </div>
+                            <div className={`w-9 h-5 rounded-full relative transition-colors shrink-0 ${(data.settings?.showAnswers ?? true) ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                                <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full shadow-sm transition-transform ${(data.settings?.showAnswers ?? true) ? 'translate-x-4' : 'translate-x-0'}`} />
+                            </div>
+                        </button>
+
+                        {/* Organization Restriction */}
+                        <button
+                            type="button"
+                            onClick={() => {
+                                if (data.settings?.allowedDomain) {
+                                    update({ settings: { ...data.settings, allowedDomain: null } });
+                                } else {
+                                    update({ settings: { ...data.settings, allowedDomain: 'srmist.edu.in' } });
+                                }
+                            }}
+                            className="flex items-center justify-between p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-background hover:border-primary/40 transition-colors text-left"
+                        >
+                            <div>
+                                <p className="text-sm font-medium text-text">Restrict to Organization</p>
+                                <p className="text-xs text-muted">
+                                    {data.settings?.allowedDomain ? 'Restricted to @srmist.edu.in' : 'Only SRMIST emails can join'}
+                                </p>
+                            </div>
+                            <div className={`w-9 h-5 rounded-full relative transition-colors shrink-0 ${data.settings?.allowedDomain ? 'bg-primary' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                                <div className={`absolute top-1 left-1 w-3 h-3 bg-white rounded-full shadow-sm transition-transform ${data.settings?.allowedDomain ? 'translate-x-4' : 'translate-x-0'}`} />
+                            </div>
+                        </button>
                     </div>
                 </div>
             </div>

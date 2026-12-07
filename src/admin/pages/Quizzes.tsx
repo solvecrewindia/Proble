@@ -13,7 +13,7 @@ const Quizzes = () => {
         { id: 'srmist', title: 'SRMIST', description: 'SRM Institute of Science and Technology', icon: Server, color: 'text-purple-500', bg: 'bg-purple-500/10', count: 0 },
         { id: 'placement', title: 'Placement', description: 'Campus Placement Preparation & Tests', icon: Briefcase, color: 'text-pink-500', bg: 'bg-pink-500/10', count: 0 },
         { id: 'course', title: 'Course', description: 'General Subject Courses & Topics', icon: BookOpen, color: 'text-cyan-500', bg: 'bg-cyan-500/10', count: 0 },
-        { id: 'global', title: 'Global', description: 'General Knowledge & Open Quizzes', icon: Globe, color: 'text-orange-500', bg: 'bg-orange-500/10', count: 0 },
+        // { id: 'global', title: 'Global', description: 'General Knowledge & Open Quizzes', icon: Globe, color: 'text-orange-500', bg: 'bg-orange-500/10', count: 0 },
     ]);
 
     const fetchCounts = async () => {

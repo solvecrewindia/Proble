@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { ChevronDown, Sun, Moon, LogOut, Home, Settings, LayoutDashboard, List, Link2, MessageCircle, Download, User } from 'lucide-react';
+import { ChevronDown, User } from 'lucide-react';
 import ReportProblemModal from './ReportProblemModal';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
@@ -94,9 +94,8 @@ const UserProfileDropdown: React.FC = () => {
                                 navigate(`/${role}`);
                                 setIsOpen(false);
                             }}
-                            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
+                            className="w-full flex items-center px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                         >
-                            <LayoutDashboard className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                             <span className="text-sm font-medium">Dashboard</span>
                         </button>
                     </div>
@@ -113,8 +112,7 @@ const UserProfileDropdown: React.FC = () => {
                                         }}
                                         className="w-full flex items-center justify-between px-3 py-2 hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                                     >
-                                        <div className="flex items-center gap-3">
-                                            <List className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
+                                        <div className="flex items-center">
                                             <span className="text-sm font-medium">My Practice</span>
                                         </div>
                                         <ChevronDown className={`w-4 h-4 text-muted transition-transform duration-300 ${isPracticeOpen ? 'rotate-180' : ''}`} />
@@ -156,9 +154,8 @@ const UserProfileDropdown: React.FC = () => {
                                         navigate('/student/join');
                                         setIsOpen(false);
                                     }}
-                                    className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
+                                    className="w-full flex items-center px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                                 >
-                                    <Link2 className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                                     <span className="text-sm font-medium">Join Master Test</span>
                                 </button>
                             </div>
@@ -171,9 +168,8 @@ const UserProfileDropdown: React.FC = () => {
                                         setIsReportModalOpen(true);
                                         setIsOpen(false);
                                     }}
-                                    className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
+                                    className="w-full flex items-center px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                                 >
-                                    <MessageCircle className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                                     <span className="text-sm font-medium">Problem Report</span>
                                 </button>
                             </div>
@@ -186,12 +182,7 @@ const UserProfileDropdown: React.FC = () => {
                             onClick={toggleTheme}
                             className="w-full flex items-center justify-between px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group"
                         >
-                            <div className="flex items-center gap-3">
-                                {isDarkMode ? (
-                                    <Moon className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
-                                ) : (
-                                    <Sun className="w-4 h-4 text-muted group-hover:text-amber-500 transition-colors" />
-                                )}
+                            <div className="flex items-center">
                                 <span className="text-sm font-medium text-text">
                                     {isDarkMode ? 'Dark Mode' : 'Light Mode'}
                                 </span>
@@ -221,9 +212,8 @@ const UserProfileDropdown: React.FC = () => {
                                 navigate(`/${role}/profile-settings`);
                                 setIsOpen(false);
                             }}
-                            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
+                            className="w-full flex items-center px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                         >
-                            <Settings className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                             <span className="text-sm font-medium">Profile Settings</span>
                         </button>
                     </div>
@@ -237,9 +227,8 @@ const UserProfileDropdown: React.FC = () => {
                                     navigate('/');
                                     setIsOpen(false);
                                 }}
-                                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
+                                className="w-full flex items-center px-3 py-2 rounded-lg hover:bg-background transition-all duration-200 hover:translate-x-1 group text-text"
                             >
-                                <Home className="w-4 h-4 text-muted group-hover:text-primary transition-colors" />
                                 <span className="text-sm font-medium">Homepage</span>
                             </button>
                         </div>
@@ -255,9 +244,8 @@ const UserProfileDropdown: React.FC = () => {
                                     installApp();
                                     setIsOpen(false);
                                 }}
-                                className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-primary hover:bg-primary/10 transition-all duration-200 hover:translate-x-1 group"
+                                className="w-full flex items-center px-3 py-2 rounded-lg text-primary hover:bg-primary/10 transition-all duration-200 hover:translate-x-1 group"
                             >
-                                <Download className="w-4 h-4" />
                                 <span className="text-sm font-medium">Install App</span>
                             </button>
                         </div>
@@ -267,9 +255,8 @@ const UserProfileDropdown: React.FC = () => {
                     <div className="p-2 border-t border-neutral-300 dark:border-neutral-600">
                         <button
                             onClick={handleLogout}
-                            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-200 hover:translate-x-1"
+                            className="w-full flex items-center px-3 py-2 rounded-lg text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-200 hover:translate-x-1"
                         >
-                            <LogOut className="w-4 h-4" />
                             <span className="text-sm font-medium">Logout</span>
                         </button>
                     </div>

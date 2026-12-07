@@ -1417,19 +1417,18 @@ export default function StudentLiveQuiz() {
 
             {/* Mandatory Full Screen Lockdown Overlay */}
             {!isFullScreen && isLiveTestActive && !isTerminated && (
-                <div className="fixed inset-0 z-[120] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center p-6 animate-in fade-in">
-                    <div className="bg-surface border-t-4 border-t-red-600 shadow-2xl rounded-2xl p-8 max-w-lg w-full text-center border border-border">
-                        <div className="mx-auto w-16 h-16 bg-red-500/10 text-red-600 dark:text-red-500 rounded-full flex items-center justify-center mb-6">
-                            <ShieldAlert className="w-8 h-8" />
+                <div className="fixed inset-0 z-[120] bg-black/75 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in">
+                    <div className="bg-surface border border-neutral-200 dark:border-neutral-800 shadow-xl rounded-xl p-6 max-w-md w-full space-y-5">
+                        <div className="space-y-2">
+                            <h2 className="text-lg font-display font-bold text-text">Exam Security Protocol</h2>
+                            <p className="text-muted text-sm leading-relaxed">
+                                This live assessment is strictly proctored with full lockdown mode.
+                                Full screen is mandatory. Tab switching, exiting full screen, Google Lens, or AI assistance will be recorded as exam violations.
+                            </p>
                         </div>
-                        <h2 className="text-2xl font-black mb-3 text-text">Exam Security Protocol</h2>
-                        <p className="text-muted leading-relaxed mb-6 text-sm md:text-base">
-                            This live assessment is strictly proctored with full lockdown mode.
-                            Full screen is mandatory. Tab switching, exiting full screen, Google Lens, or AI assistance will be recorded as exam violations.
-                        </p>
                         <Button
                             onClick={async () => { await enterFullScreen(); }}
-                            className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg transition-all"
+                            className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-5 rounded-lg text-sm transition-colors"
                         >
                             Resume Full Screen
                         </Button>

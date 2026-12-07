@@ -1,7 +1,7 @@
 import React, { useState } from 'react'; // v2 build trigger
 import { useForm } from 'react-hook-form';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Lock, Mail, ArrowRight, Eye, EyeOff, Home, GraduationCap, School } from 'lucide-react';
+import { Lock, Mail, ArrowRight, Eye, EyeOff, Home } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { useAuth } from '../../shared/context/AuthContext';
@@ -297,12 +297,8 @@ export default function Login() {
                                             onClick={() => handleRoleSelect('student')}
                                             className={`cursor-pointer group relative p-6 rounded-2xl border-2 transition-all duration-200 ${selectedRole === 'student' ? 'border-primary bg-primary/5 shadow-xl shadow-primary/10' : 'border-neutral-200 dark:border-neutral-700 bg-background hover:border-primary/50'}`}
                                         >
-                                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors ${selectedRole === 'student' ? 'bg-primary text-white' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 group-hover:bg-primary/10 group-hover:text-primary'}`}>
-                                                <GraduationCap className="h-6 w-6" />
-                                            </div>
                                             <h3 className={`font-bold text-lg ${selectedRole === 'student' ? 'text-primary' : 'text-neutral-900 dark:text-white'}`}>Student</h3>
                                             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">I am here to learn and take tests.</p>
-                                            {selectedRole === 'student' && <div className="absolute top-4 right-4 w-3 h-3 bg-primary rounded-full animate-pulse" />}
                                         </div>
 
                                         {/* Teacher Option */}
@@ -310,12 +306,8 @@ export default function Login() {
                                             onClick={() => handleRoleSelect('teacher')}
                                             className={`cursor-pointer group relative p-6 rounded-2xl border-2 transition-all duration-200 ${selectedRole === 'teacher' ? 'border-primary bg-primary/5 shadow-xl shadow-primary/10' : 'border-neutral-200 dark:border-neutral-700 bg-background hover:border-primary/50'}`}
                                         >
-                                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors ${selectedRole === 'teacher' ? 'bg-primary text-white' : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 group-hover:bg-primary/10 group-hover:text-primary'}`}>
-                                                <School className="h-6 w-6" />
-                                            </div>
                                             <h3 className={`font-bold text-lg ${selectedRole === 'teacher' ? 'text-primary' : 'text-neutral-900 dark:text-white'}`}>Teacher</h3>
                                             <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 leading-relaxed">I am here to manage courses and quizzes.</p>
-                                            {selectedRole === 'teacher' && <div className="absolute top-4 right-4 w-3 h-3 bg-primary rounded-full animate-pulse" />}
                                         </div>
                                     </div>
 

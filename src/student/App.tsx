@@ -33,13 +33,13 @@ const StudentApp = () => {
         <Routes>
             <Route element={<NoSidebarLayout />}>
                 <Route path="/" element={<Navigate to="dashboard" replace />} />
-                <Route path="dashboard" element={<StudentDashboard />} />
                 <Route path="practice" element={<PracticeList />} />
                 <Route path="join" element={<JoinTest />} />
                 <Route path="profile-settings" element={<ProfileSettings />} />
             </Route>
 
             <Route element={<FullScreenLayout />}>
+                <Route path="dashboard" element={<StudentDashboard />} />
                 <Route path="/quiz/:id" element={<CourseDetails />} />
             </Route>
 

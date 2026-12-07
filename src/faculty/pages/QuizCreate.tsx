@@ -28,7 +28,7 @@ export default function QuizCreate() {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
     const urlType = searchParams.get('type');
-    const initialType = (urlType === 'live' || urlType === 'master') ? urlType : 'global';
+    const initialType = (urlType === 'live' || urlType === 'master') ? urlType : 'master';
     const [currentStep, setCurrentStep] = useState(urlType === 'live' ? 1 : 0);
     const [quizData, setQuizData] = useState<Partial<QuizMeta>>({
         title: '',
@@ -402,7 +402,7 @@ export default function QuizCreate() {
                                         } else if (quizData.type === 'live') {
                                             navigate('/faculty/live');
                                         } else {
-                                            navigate('/faculty/global');
+                                            navigate('/faculty/master');
                                         }
                                     } catch (error) {
                                         console.error("Failed to publish:", error);

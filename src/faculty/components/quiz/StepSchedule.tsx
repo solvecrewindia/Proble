@@ -198,9 +198,6 @@ export function StepSchedule({ data, update, questions = [] }: any) {
                                 {!isCodeMode && Number(data.settings?.timePerQuestion) > 0 && (
                                     <span className="text-[10px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded">Auto-calculated</span>
                                 )}
-                                {isCodeMode && (
-                                    <span className="text-[10px] font-semibold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded">Coding Test Mode</span>
-                                )}
                             </label>
                             <Input
                                 type="number"

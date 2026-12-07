@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trophy, CheckCircle, Clock, Flame, Activity as ActivityIcon, Building2, GraduationCap, MonitorPlay } from 'lucide-react';
+import { Building2, GraduationCap, MonitorPlay } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../shared/context/AuthContext';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -155,115 +155,125 @@ const StudentDashboard = () => {
     }, [user]);
 
     const statCards = [
-        { label: 'Quizzes Completed', value: stats.completed, icon: CheckCircle, color: 'text-green-500', bg: 'bg-green-500/10' },
-        { label: 'Badges Earned', value: stats.badges, icon: Trophy, color: 'text-yellow-500', bg: 'bg-yellow-500/10' },
-        { label: 'Study Hours', value: `${stats.hours}h`, icon: Clock, color: 'text-blue-500', bg: 'bg-blue-500/10' },
-        { label: 'Current Streak', value: `${stats.streak} Days`, icon: Flame, color: 'text-orange-500', bg: 'bg-orange-500/10' },
+        { label: 'Quizzes Completed', value: stats.completed },
+        { label: 'Badges Earned', value: stats.badges },
+        { label: 'Study Hours', value: `${stats.hours}h` },
+        { label: 'Current Streak', value: `${stats.streak} Days` },
     ];
 
-    if (loading) return <div className="p-8 text-center text-muted">Loading metrics...</div>;
+    if (loading) return <div className="p-12 text-center text-muted font-sans">Loading metrics...</div>;
 
     return (
-        <div className="space-y-8 animate-in fade-in duration-500 relative">
-            {/* Background Decorations */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden -z-10">
-                <div className="absolute top-[-10%] left-[-10%] w-[50vh] h-[50vh] bg-primary/10 dark:bg-primary/20 rounded-full blur-[100px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[50vh] h-[50vh] bg-blue-500/10 dark:bg-blue-500/20 rounded-full blur-[100px]" />
-            </div>
+        <div className="min-h-screen bg-background font-sans text-text transition-colors duration-200 flex flex-col">
+            {/* Hero Banner matching Homepage */}
+            <div className="relative py-10 px-5 text-white overflow-hidden">
+                <div className="absolute inset-0 bg-primary z-0"></div>
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary-600 via-primary to-[#00d4ff] opacity-80 z-0"></div>
+                <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/20 rounded-full blur-3xl z-0"></div>
+                <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-white/10 rounded-full blur-2xl z-0"></div>
 
-            <header>
-                <h1 className="text-3xl font-bold text-text">Dashboard</h1>
-                <p className="text-muted mt-2">Track your progress and achievements.</p>
-            </header>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {statCards.map((stat, index) => (
-                    <div key={index} className="bg-surface/60 backdrop-blur-xl p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex items-center gap-4 hover:border-primary/30 transition-all hover:-translate-y-1">
-                        <div className={`p-4 rounded-xl ${stat.bg} ${stat.color}`}>
-                            <stat.icon className="w-6 h-6" />
-                        </div>
-                        <div>
-                            <p className="text-3xl font-bold text-text">{stat.value}</p>
-                            <p className="text-sm font-medium text-muted mt-1">{stat.label}</p>
-                        </div>
-                    </div>
-                ))}
-            </div>
-
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Activity Chart */}
-                <div className="bg-surface/60 backdrop-blur-xl p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
-                    <h3 className="text-lg font-bold text-text mb-6">Average Performance (Last 7 Days)</h3>
-                    <div className="h-64 w-full">
-                        <ResponsiveContainer width="100%" height="100%">
-                            <AreaChart data={activityData}>
-                                <defs>
-                                    <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="5%" stopColor="#0097b2" stopOpacity={0.3} />
-                                        <stop offset="100%" stopColor="#0097b2" stopOpacity={0} />
-                                    </linearGradient>
-                                </defs>
-                                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#333" opacity={0.2} />
-                                <XAxis
-                                    dataKey="name"
-                                    tick={{ fill: '#888', fontSize: 12 }}
-                                    axisLine={false}
-                                    tickLine={false}
-                                    dy={10}
-                                />
-                                <YAxis
-                                    tick={{ fill: '#888', fontSize: 12 }}
-                                    axisLine={false}
-                                    tickLine={false}
-                                    domain={[0, 100]}
-                                />
-                                <Tooltip
-                                    contentStyle={{ backgroundColor: '#1f2937', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
-                                    itemStyle={{ color: '#fff' }}
-                                />
-                                <Area
-                                    type="monotone"
-                                    dataKey="score"
-                                    stroke="#0097b2"
-                                    strokeWidth={3}
-                                    fillOpacity={1}
-                                    fill="url(#colorScore)"
-                                />
-                            </AreaChart>
-                        </ResponsiveContainer>
+                <div className="relative z-10 max-w-7xl px-5 lg:px-8 mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-display font-bold tracking-tight">Dashboard</h1>
+                        <p className="text-primary-foreground/90 text-base mt-1">Track your progress and achievements.</p>
                     </div>
                 </div>
+            </div>
 
-                {/* Recent Activity List */}
-                <div className="bg-surface/60 backdrop-blur-xl p-6 rounded-2xl border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col">
-                    <h3 className="text-lg font-bold text-text mb-6">Recent Activity</h3>
-                    <div className="space-y-3 overflow-y-auto max-h-[300px] pr-2 custom-scrollbar">
-                        {recentActivity.length > 0 ? (
-                            recentActivity.map((activity) => (
-                                <div key={activity.id} className="flex items-center justify-between p-4 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-all hover:scale-[1.02]">
-                                    <div className="flex items-center gap-4">
-                                        <div className={`p-2 rounded-full ${activity.percentage >= 80 ? 'bg-green-500/10 text-green-500' : activity.percentage >= 50 ? 'bg-yellow-500/10 text-yellow-500' : 'bg-red-500/10 text-red-500'}`}>
-                                            <ActivityIcon className="w-4 h-4" />
-                                        </div>
+            <main className="flex-1 max-w-7xl w-full mx-auto px-5 lg:px-8 py-8 space-y-8">
+                {/* Stat Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {statCards.map((stat, index) => (
+                        <div
+                            key={index}
+                            className="group bg-surface rounded-xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 border border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-center"
+                        >
+                            <p className="text-2xl font-display font-bold text-text">{stat.value}</p>
+                            <p className="text-xs font-medium text-muted mt-0.5">{stat.label}</p>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Charts & Activity */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Activity Chart */}
+                    <div className="bg-surface rounded-xl shadow-sm border border-neutral-200/80 dark:border-neutral-800 p-6 flex flex-col">
+                        <h3 className="text-lg font-display font-bold text-text mb-6">Average Performance (Last 7 Days)</h3>
+                        <div className="h-64 w-full">
+                            <ResponsiveContainer width="100%" height="100%">
+                                <AreaChart data={activityData}>
+                                    <defs>
+                                        <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="5%" stopColor="#0097b2" stopOpacity={0.3} />
+                                            <stop offset="100%" stopColor="#0097b2" stopOpacity={0} />
+                                        </linearGradient>
+                                    </defs>
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#333" opacity={0.15} />
+                                    <XAxis
+                                        dataKey="name"
+                                        tick={{ fill: '#888', fontSize: 12 }}
+                                        axisLine={false}
+                                        tickLine={false}
+                                        dy={10}
+                                    />
+                                    <YAxis
+                                        tick={{ fill: '#888', fontSize: 12 }}
+                                        axisLine={false}
+                                        tickLine={false}
+                                        domain={[0, 100]}
+                                    />
+                                    <Tooltip
+                                        contentStyle={{ backgroundColor: '#1f2937', borderColor: '#374151', borderRadius: '8px', color: '#fff' }}
+                                        itemStyle={{ color: '#fff' }}
+                                    />
+                                    <Area
+                                        type="monotone"
+                                        dataKey="score"
+                                        stroke="#0097b2"
+                                        strokeWidth={3}
+                                        fillOpacity={1}
+                                        fill="url(#colorScore)"
+                                    />
+                                </AreaChart>
+                            </ResponsiveContainer>
+                        </div>
+                    </div>
+
+                    {/* Recent Activity List */}
+                    <div className="bg-surface rounded-xl shadow-sm border border-neutral-200/80 dark:border-neutral-800 p-6 flex flex-col">
+                        <h3 className="text-lg font-display font-bold text-text mb-6">Recent Activity</h3>
+                        <div className="space-y-3">
+                            {recentActivity.length > 0 ? (
+                                recentActivity.slice(0, 4).map((activity) => (
+                                    <div
+                                        key={activity.id}
+                                        className="flex items-center justify-between p-4 rounded-xl bg-background border border-neutral-200/70 dark:border-neutral-800 hover:border-primary/40 transition-all"
+                                    >
                                         <div>
-                                            <p className="font-medium text-text text-sm">{activity.quiz}</p>
+                                            <p className="font-semibold text-text text-sm">{activity.quiz}</p>
                                             <p className="text-xs text-muted">{activity.date}</p>
                                         </div>
+                                        <div className="text-right">
+                                            <span className={`text-sm font-bold ${activity.percentage >= 80 ? 'text-green-500' : 'text-text'}`}>
+                                                {activity.percentage}%
+                                            </span>
+                                        </div>
                                     </div>
-                                    <div className="text-right">
-                                        <span className={`text-sm font-bold ${activity.percentage >= 80 ? 'text-green-500' : 'text-text'}`}>
-                                            {activity.percentage}%
-                                        </span>
-                                    </div>
-                                </div>
-                            ))
-                        ) : (
-                            <div className="text-center text-muted py-10">No recent activity found.</div>
-                        )}
+                                ))
+                            ) : (
+                                <div className="text-center text-muted py-10 text-sm">No recent activity found.</div>
+                            )}
+                        </div>
                     </div>
                 </div>
-            </div>
+            </main>
+
+            <footer className="p-5 text-muted mt-10 border-t border-gray-100 dark:border-white/5 flex flex-row items-center justify-center gap-6">
+                <p>© {new Date().getFullYear()} Proble</p>
+                <button onClick={() => navigate('/')} className="text-sm hover:text-primary transition-colors">
+                    Home
+                </button>
+            </footer>
         </div>
     );
 };

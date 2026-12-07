@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Globe, Lock, Radio } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
@@ -10,8 +10,8 @@ export function StepType({ data, update }: any) {
                 <p className="text-muted">Select how you want to publish this test.</p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6 pt-8">
-                <button
+            <div className="grid md:grid-cols-2 gap-6 pt-8">
+                {/* <button
                     onClick={() => update({ type: 'global' })}
                     className={cn(
                         "relative p-8 rounded-2xl border-2 text-left transition-all hover:shadow-lg group",
@@ -31,7 +31,7 @@ export function StepType({ data, update }: any) {
                         Publicly visible to all students on the platform. Ideal for MOOCs, certifications, and open assessments.
                         Includes certificate generation.
                     </p>
-                </button>
+                </button> */}
 
                 <button
                     onClick={() => update({ type: 'master' })}

@@ -387,7 +387,7 @@ const MCQTest = () => {
 
         } catch (err: any) {
             console.error("Error saving results:", err);
-            
+
             // --- AUTO-SESSION REFRESH ON JWT EXPIRE ---
             const isAuthError = err.message?.toLowerCase().includes('jwt') || err.message?.toLowerCase().includes('unauthorized');
             if (isAuthError) {
@@ -441,7 +441,7 @@ const MCQTest = () => {
     useEffect(() => {
         const handleFocus = () => setIsWindowFocused(true);
         const handleBlur = () => setIsWindowFocused(false);
-        
+
         window.addEventListener('focus', handleFocus);
         window.addEventListener('blur', handleBlur);
         document.addEventListener('visibilitychange', () => {
@@ -528,7 +528,7 @@ const MCQTest = () => {
                                 .eq('status', 'completed')
                         ]);
 
-                        const isAlreadyTaken = (completedResults && completedResults.length > 0) || 
+                        const isAlreadyTaken = (completedResults && completedResults.length > 0) ||
                             (completedAttempts && completedAttempts.some((a: any) => !a.answers?.is_read_only));
 
                         if (isAlreadyTaken) {
@@ -655,7 +655,7 @@ const MCQTest = () => {
                 }
             } catch (err: any) {
                 console.error("Error loading test:", err);
-                
+
                 // --- AUTO-SESSION REFRESH ON JWT EXPIRE ---
                 const isAuthError = err.message?.toLowerCase().includes('jwt') || err.message?.toLowerCase().includes('unauthorized');
                 if (isAuthError) {
@@ -716,7 +716,7 @@ const MCQTest = () => {
 
         return () => {
             if (channel) {
-                try { supabase.removeChannel(channel); } catch (_) {}
+                try { supabase.removeChannel(channel); } catch (_) { }
             }
         };
     }, [id, loading, showResults, calculateAndShowResults]);
@@ -884,164 +884,163 @@ const MCQTest = () => {
         const showAnswers = quizSettings?.showAnswers !== false;   // Default true
 
         return (
-            <div className="min-h-screen p-4 md:p-10 bg-slate-50 dark:bg-neutral-950">
-                <div className="max-w-6xl mx-auto space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                    
-                    {/* Minimalist Header without Card */}
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-8 pt-8">
-                        <div className="flex items-center gap-6 text-center md:text-left">
-                             <div className="w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg shrink-0">
-                                <CheckCircle2 className="w-8 h-8" />
-                             </div>
-                             <div>
-                                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-1 tracking-tight">Excellent Work!</h1>
-                                 <p className="text-slate-500 dark:text-neutral-400 font-medium">Your assessment has been recorded successfully.</p>
-                             </div>
+            <div className="min-h-screen p-4 md:p-10 bg-background text-text">
+                <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+
+                    {/* Summary Header */}
+                    <div className="bg-surface rounded-xl border border-neutral-200/80 dark:border-neutral-800 shadow-sm p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div className="text-center md:text-left">
+                            <h1 className="text-2xl md:text-3xl font-display font-bold text-text tracking-tight">Assessment Submitted</h1>
+                            <p className="text-muted text-sm mt-1">Your responses have been recorded.</p>
                         </div>
                         {showScore && (
                             <div className="text-center md:text-right shrink-0">
-                                <div className="text-6xl md:text-7xl font-black text-primary tracking-tighter drop-shadow-sm">
+                                <div className="text-4xl md:text-5xl font-display font-bold text-primary tracking-tight">
                                     {Math.round((score / questions.length) * 100)}%
                                 </div>
-                                <p className="text-xs font-bold text-slate-400 dark:text-neutral-500 uppercase tracking-widest mt-1">Final Score ({score}/{questions.length})</p>
+                                <p className="text-xs font-semibold text-muted uppercase tracking-wider mt-1">Score ({score}/{questions.length})</p>
                             </div>
                         )}
                     </div>
 
                     {/* Detailed Question Review Table */}
                     {showAnswers && (
-                        <div className="overflow-x-auto pb-10">
-                            <h3 className="font-bold text-xl text-slate-800 dark:text-white mb-6 px-2">Detailed Review</h3>
-                            <table className="w-full text-left border-collapse">
-                                <thead>
-                                    <tr className="border-b-2 border-slate-200 dark:border-neutral-800 text-xs font-bold text-slate-400 dark:text-neutral-500 uppercase tracking-widest">
-                                        <th className="px-6 py-4 w-16">Q#</th>
-                                        <th className="px-6 py-4 w-1/2">Question</th>
-                                        <th className="px-6 py-4">Your Submission</th>
-                                        <th className="px-6 py-4">Correct Key</th>
-                                        <th className="px-6 py-4 text-right">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/50">
-                                    {questions.map((q, index) => {
-                                        const userAnswer = answers[q.id];
+                        <div className="bg-surface rounded-xl border border-neutral-200/80 dark:border-neutral-800 shadow-sm overflow-hidden">
+                            <div className="px-6 py-4 border-b border-neutral-200/80 dark:border-neutral-800">
+                                <h3 className="font-display font-bold text-lg text-text">Detailed Review</h3>
+                            </div>
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr className="border-b border-neutral-200/80 dark:border-neutral-800 text-xs font-bold text-muted uppercase tracking-wider">
+                                            <th className="px-6 py-3.5 w-16">Q#</th>
+                                            <th className="px-6 py-3.5 w-1/2">Question</th>
+                                            <th className="px-6 py-3.5">Your Submission</th>
+                                            <th className="px-6 py-3.5">Correct Key</th>
+                                            <th className="px-6 py-3.5 text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-100 dark:divide-neutral-800/50">
+                                        {questions.map((q, index) => {
+                                            const userAnswer = answers[q.id];
 
-                                        // Determine option correctness
-                                        let isOptionCorrect = false;
-                                        const isSkipped = userAnswer === undefined || userAnswer === null || userAnswer === '' || (Array.isArray(userAnswer) && userAnswer.length === 0);
+                                            // Determine option correctness
+                                            let isOptionCorrect = false;
+                                            const isSkipped = userAnswer === undefined || userAnswer === null || userAnswer === '' || (Array.isArray(userAnswer) && userAnswer.length === 0);
 
-                                        if (!isSkipped) {
-                                            if (q.type === 'msq') {
-                                                const correctArr = Array.isArray(q.correct) ? q.correct : [];
-                                                const userArr = Array.isArray(userAnswer) ? userAnswer : [];
-                                                if (userArr.length === correctArr.length &&
-                                                    userArr.every((val: any) => correctArr.includes(val))) {
-                                                    isOptionCorrect = true;
+                                            if (!isSkipped) {
+                                                if (q.type === 'msq') {
+                                                    const correctArr = Array.isArray(q.correct) ? q.correct : [];
+                                                    const userArr = Array.isArray(userAnswer) ? userAnswer : [];
+                                                    if (userArr.length === correctArr.length &&
+                                                        userArr.every((val: any) => correctArr.includes(val))) {
+                                                        isOptionCorrect = true;
+                                                    }
+                                                } else if (q.type === 'range') {
+                                                    const userVal = Number(userAnswer);
+                                                    if (!isNaN(userVal) && q.correct && userVal >= q.correct.min && userVal <= q.correct.max) {
+                                                        isOptionCorrect = true;
+                                                    }
+                                                } else if (q.type === 'code') {
+                                                    isOptionCorrect = codeExecutionStatus[q.id] || false;
+                                                } else {
+                                                    if (userAnswer === q.correct) isOptionCorrect = true;
                                                 }
-                                            } else if (q.type === 'range') {
-                                                const userVal = Number(userAnswer);
-                                                if (!isNaN(userVal) && q.correct && userVal >= q.correct.min && userVal <= q.correct.max) {
-                                                    isOptionCorrect = true;
-                                                }
-                                            } else if (q.type === 'code') {
-                                                isOptionCorrect = codeExecutionStatus[q.id] || false;
-                                            } else {
-                                                if (userAnswer === q.correct) isOptionCorrect = true;
                                             }
-                                        }
 
-                                        // Check keyword criteria if question has keywords defined
-                                        const aiEval = aiEvaluations[q.id];
-                                        const hasKeywords = q.keywords && Array.isArray(q.keywords) && q.keywords.length > 0;
-                                        let isKeywordPassed = true;
-                                        if (hasKeywords) {
-                                            const userExpl = (explanations[q.id] || '').toLowerCase().replace(/[^\w\s]/g, ' ');
-                                            isKeywordPassed = q.keywords.some((kw: string) => {
-                                                const cleanKw = kw.toLowerCase().trim();
-                                                return cleanKw.length > 0 && userExpl.includes(cleanKw);
-                                            });
-                                        }
-
-                                        // In AI mode, use AI score; otherwise standard logic
-                                        const isAiModeActive = isAiEvaluationMode || Boolean(aiEval);
-                                        const qScore = aiEval ? aiEval.score : (isOptionCorrect && isKeywordPassed ? 1 : 0);
-                                        const isFull = qScore >= 1;
-                                        const isHalf = qScore >= 0.5 && qScore < 1;
-
-                                        // Format Helper
-                                        const formatAns = (ans: any, type: string) => {
-                                            if (ans === undefined || ans === null || ans === '' || (Array.isArray(ans) && ans.length === 0)) return <span className="text-slate-400 italic">Skipped</span>;
-                                            if (type === 'mcq' || type === 'true_false') {
-                                                if (Array.isArray(q.options) && q.options[ans] !== undefined) {
-                                                    const optVal = typeof q.options[ans] === 'object' && q.options[ans] !== null ? (q.options[ans].text ?? '') : q.options[ans];
-                                                    return <MathText text={optVal} />;
-                                                }
-                                                return `Option ${Number(ans) + 1}`;
-                                            }
-                                            if (type === 'msq' && Array.isArray(ans)) {
-                                                return ans.map((a: any, i: number) => {
-                                                    const optVal = Array.isArray(q.options) && q.options[a] !== undefined
-                                                        ? (typeof q.options[a] === 'object' && q.options[a] !== null ? (q.options[a].text ?? '') : q.options[a])
-                                                        : `Option ${Number(a) + 1}`;
-                                                    return <span key={i}>{i > 0 && ', '}<MathText text={optVal} /></span>;
+                                            // Check keyword criteria if question has keywords defined
+                                            const aiEval = aiEvaluations[q.id];
+                                            const hasKeywords = q.keywords && Array.isArray(q.keywords) && q.keywords.length > 0;
+                                            let isKeywordPassed = true;
+                                            if (hasKeywords) {
+                                                const userExpl = (explanations[q.id] || '').toLowerCase().replace(/[^\w\s]/g, ' ');
+                                                isKeywordPassed = q.keywords.some((kw: string) => {
+                                                    const cleanKw = kw.toLowerCase().trim();
+                                                    return cleanKw.length > 0 && userExpl.includes(cleanKw);
                                                 });
                                             }
-                                            if (type === 'code') return <span className="font-mono text-xs">Code Solution</span>;
-                                            return String(ans);
-                                        };
 
-                                        return (
-                                            <tr key={q.id} className="hover:bg-white dark:hover:bg-neutral-900 transition-colors group">
-                                                <td className="px-6 py-6 text-sm font-bold text-slate-400 dark:text-neutral-500 align-top">{index + 1}</td>
-                                                <td className="px-6 py-6 text-sm text-slate-700 dark:text-neutral-300 font-medium align-top leading-relaxed max-w-md">
-                                                    <MathText text={q.question} as="span" />
-                                                    
-                                                    {/* AI Reasoning & Feedback Box */}
-                                                    {(aiEval || explanations[q.id]) && (
-                                                        <div className="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-neutral-800 text-xs space-y-1.5">
-                                                            {explanations[q.id] && (
-                                                                <div className="text-slate-600 dark:text-neutral-400">
-                                                                    <span className="font-bold text-slate-800 dark:text-neutral-200">Your Reason: </span>
-                                                                    <span className="italic font-normal">"{explanations[q.id]}"</span>
-                                                                </div>
-                                                            )}
-                                                            {aiEval?.feedback && (
-                                                                <div className="flex items-start gap-1.5 p-2 rounded-lg bg-primary/10 text-primary text-[11px] font-medium border border-primary/20">
-                                                                    <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                                                                    <div>
-                                                                        <span className="font-bold">AI Examiner Analysis: </span>
-                                                                        <span className="font-normal">{aiEval.feedback}</span>
+                                            // In AI mode, use AI score; otherwise standard logic
+                                            const isAiModeActive = isAiEvaluationMode || Boolean(aiEval);
+                                            const qScore = aiEval ? aiEval.score : (isOptionCorrect && isKeywordPassed ? 1 : 0);
+                                            const isFull = qScore >= 1;
+                                            const isHalf = qScore >= 0.5 && qScore < 1;
+
+                                            // Format Helper
+                                            const formatAns = (ans: any, type: string) => {
+                                                if (ans === undefined || ans === null || ans === '' || (Array.isArray(ans) && ans.length === 0)) return <span className="text-slate-400 italic">Skipped</span>;
+                                                if (type === 'mcq' || type === 'true_false') {
+                                                    if (Array.isArray(q.options) && q.options[ans] !== undefined) {
+                                                        const optVal = typeof q.options[ans] === 'object' && q.options[ans] !== null ? (q.options[ans].text ?? '') : q.options[ans];
+                                                        return <MathText text={optVal} />;
+                                                    }
+                                                    return `Option ${Number(ans) + 1}`;
+                                                }
+                                                if (type === 'msq' && Array.isArray(ans)) {
+                                                    return ans.map((a: any, i: number) => {
+                                                        const optVal = Array.isArray(q.options) && q.options[a] !== undefined
+                                                            ? (typeof q.options[a] === 'object' && q.options[a] !== null ? (q.options[a].text ?? '') : q.options[a])
+                                                            : `Option ${Number(a) + 1}`;
+                                                        return <span key={i}>{i > 0 && ', '}<MathText text={optVal} /></span>;
+                                                    });
+                                                }
+                                                if (type === 'code') return <span className="font-mono text-xs">Code Solution</span>;
+                                                return String(ans);
+                                            };
+
+                                            return (
+                                                <tr key={q.id} className="hover:bg-white dark:hover:bg-neutral-900 transition-colors group">
+                                                    <td className="px-6 py-6 text-sm font-bold text-slate-400 dark:text-neutral-500 align-top">{index + 1}</td>
+                                                    <td className="px-6 py-6 text-sm text-slate-700 dark:text-neutral-300 font-medium align-top leading-relaxed max-w-md">
+                                                        <MathText text={q.question} as="span" />
+
+                                                        {/* AI Reasoning & Feedback Box */}
+                                                        {(aiEval || explanations[q.id]) && (
+                                                            <div className="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-neutral-800 text-xs space-y-1.5">
+                                                                {explanations[q.id] && (
+                                                                    <div className="text-slate-600 dark:text-neutral-400">
+                                                                        <span className="font-bold text-slate-800 dark:text-neutral-200">Your Reason: </span>
+                                                                        <span className="italic font-normal">"{explanations[q.id]}"</span>
                                                                     </div>
-                                                                </div>
-                                                            )}
-                                                        </div>
-                                                    )}
-                                                </td>
-                                                <td className={cn("px-6 py-6 text-sm font-medium align-top", isFull ? "text-green-600 dark:text-green-400" : isHalf ? "text-amber-600 dark:text-amber-400" : isSkipped ? "text-slate-500" : "text-red-600 dark:text-red-400")}>
-                                                    <div>{formatAns(userAnswer, q.type)}</div>
-                                                </td>
-                                                <td className="px-6 py-6 text-sm font-medium text-slate-800 dark:text-neutral-200 align-top">
-                                                    {formatAns(q.correct, q.type)}
-                                                </td>
-                                                <td className="px-6 py-6 align-top text-right">
-                                                    <span className={cn(
-                                                        "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest whitespace-nowrap",
-                                                        isSkipped
-                                                            ? "bg-slate-100 text-slate-600 dark:bg-neutral-800 dark:text-neutral-400"
-                                                            : isFull
-                                                            ? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400"
-                                                            : isHalf
-                                                            ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
-                                                            : "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400"
-                                                    )}>
-                                                        {isSkipped ? "Not Attended" : isFull ? (isAiModeActive ? "Mastered (+1.0)" : "Mastered") : isHalf ? "Partial (+0.5)" : "Revision"}
-                                                    </span>
-                                                </td>
-                                            </tr>
-                                        );
-                                    })}
-                                </tbody>
-                            </table>
+                                                                )}
+                                                                {aiEval?.feedback && (
+                                                                    <div className="flex items-start gap-1.5 p-2 rounded-lg bg-primary/10 text-primary text-[11px] font-medium border border-primary/20">
+                                                                        <Sparkles className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                                                                        <div>
+                                                                            <span className="font-bold">AI Examiner Analysis: </span>
+                                                                            <span className="font-normal">{aiEval.feedback}</span>
+                                                                        </div>
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        )}
+                                                    </td>
+                                                    <td className={cn("px-6 py-6 text-sm font-medium align-top", isFull ? "text-green-600 dark:text-green-400" : isHalf ? "text-amber-600 dark:text-amber-400" : isSkipped ? "text-slate-500" : "text-red-600 dark:text-red-400")}>
+                                                        <div>{formatAns(userAnswer, q.type)}</div>
+                                                    </td>
+                                                    <td className="px-6 py-6 text-sm font-medium text-slate-800 dark:text-neutral-200 align-top">
+                                                        {formatAns(q.correct, q.type)}
+                                                    </td>
+                                                    <td className="px-6 py-6 align-top text-right">
+                                                        <span className={cn(
+                                                            "inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest whitespace-nowrap",
+                                                            isSkipped
+                                                                ? "bg-slate-100 text-slate-600 dark:bg-neutral-800 dark:text-neutral-400"
+                                                                : isFull
+                                                                    ? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400"
+                                                                    : isHalf
+                                                                        ? "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+                                                                        : "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400"
+                                                        )}>
+                                                            {isSkipped ? "Not Attended" : isFull ? (isAiModeActive ? "Mastered (+1.0)" : "Mastered") : isHalf ? "Partial (+0.5)" : "Revision"}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            );
+                                        })}
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
                     )}
 
@@ -1056,7 +1055,7 @@ const MCQTest = () => {
                             }}
                             className="bg-primary hover:bg-primary-dark text-white font-bold w-full md:w-1/2 py-4 rounded-xl shadow-lg shadow-primary/20 hover:shadow-primary/40 active:scale-[0.98] transition-all text-lg"
                         >
-                            {quizModuleId ? 'Return to Module Page' : 'Return to Dashboard'}
+                            Back
                         </button>
                     </div>
                 </div>
@@ -1088,13 +1087,13 @@ const MCQTest = () => {
 
             {/* --- BLUR PROTECTION OVERLAY --- */}
             {!isSubmitting && !isWindowFocused && testActive && !showResults && !isOffline && (
-                <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-2xl flex flex-col items-center justify-center p-8 text-center animate-in fade-in duration-75">
-                    <ShieldAlert className="w-24 h-24 text-red-500 mb-6 drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]" />
-                    <h2 className="text-4xl font-extrabold text-white mb-4 tracking-tight">Exam Terminated</h2>
-                    <p className="text-xl text-white/80 max-w-xl leading-relaxed">
-                        Security Violation Detected (Focus Lost).
-                        <br />Your exam is being submitted...
-                    </p>
+                <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in duration-75">
+                    <div className="bg-surface border border-neutral-200 dark:border-neutral-800 shadow-xl rounded-xl p-6 max-w-md w-full space-y-2">
+                        <h2 className="text-lg font-display font-bold text-red-600 dark:text-red-400">Exam Terminated</h2>
+                        <p className="text-muted text-sm leading-relaxed">
+                            Window focus was lost. Your exam is being submitted.
+                        </p>
+                    </div>
                 </div>
             )}
 
@@ -1121,17 +1120,11 @@ const MCQTest = () => {
                 </div>
             )}
 
-            {/* --- WARNING OVERLAY --- */}
-            {warning && (
-                <div className="fixed top-20 left-1/2 -translate-x-1/2 z-[70] animate-in slide-in-from-top-4 fade-in duration-300 w-full max-w-lg px-4">
-                    <div className="bg-red-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-4 border-2 border-red-400">
-                        <div className="p-2 bg-white/20 rounded-full shrink-0 animate-pulse">
-                            <AlertTriangle className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                            <h3 className="font-bold text-lg leading-tight">Violation Detected</h3>
-                            <p className="text-white/90 text-sm mt-1">{warning}</p>
-                        </div>
+            {/* --- WARNING OVERLAY (only when modal is not open) --- */}
+            {warning && testActive && isFullScreen && (
+                <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[70] animate-in fade-in duration-200 px-4">
+                    <div className="bg-surface border border-neutral-200 dark:border-neutral-800 px-4 py-2 rounded-lg shadow-md text-xs font-medium text-red-600 dark:text-red-400">
+                        {warning}
                     </div>
                 </div>
             )}
@@ -1190,21 +1183,25 @@ const MCQTest = () => {
 
             {/* --- ANTI-CHEAT & PAUSE OVERLAYS (Keep Existing Logic) --- */}
             {!isSubmitting && (!testActive || !isFullScreen) && (
-                <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex flex-col items-center justify-center p-6 animate-in fade-in">
-                    <div className="bg-white dark:bg-neutral-900 border-t-4 border-t-red-600 shadow-2xl rounded-xl p-8 max-w-lg w-full text-center">
-                        <div className="mx-auto w-16 h-16 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-500 rounded-full flex items-center justify-center mb-6">
-                            <ShieldAlert className="w-8 h-8" />
+                <div className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-6 animate-in fade-in">
+                    <div className="bg-surface border border-neutral-200 dark:border-neutral-800 shadow-xl rounded-xl p-6 max-w-md w-full space-y-5">
+                        <div className="space-y-2">
+                            <h2 className="text-lg font-display font-bold text-text">Exam Security Protocol</h2>
+                            <p className="text-muted text-sm leading-relaxed">
+                                This exam is strictly monitored. Full screen mode is mandatory.
+                                Switching tabs, exiting full screen, or losing focus will result in immediate penalties.
+                            </p>
+                            {warning && (
+                                <p className="text-xs font-medium text-red-600 dark:text-red-400 pt-1">
+                                    {warning}
+                                </p>
+                            )}
                         </div>
-                        <h2 className="text-2xl font-bold mb-3 text-gray-900 dark:text-white">Exam Security Protocol</h2>
-                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 text-sm md:text-base">
-                            This exam is strictly monitored. Full screen mode is mandatory.
-                            Switching tabs, exiting full screen, or losing focus will result in immediate penalties.
-                        </p>
                         <button
                             onClick={async () => { await enterFullScreen(); setTestActive(true); }}
-                            className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-lg transition-colors"
+                            className="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-2.5 px-5 rounded-lg text-sm transition-colors"
                         >
-                            {!testActive ? "I Understand, Start Exam" : "Resume Full Screen"}
+                            {!testActive ? "Start Exam" : "Resume Full Screen"}
                         </button>
                     </div>
                 </div>
@@ -1237,7 +1234,7 @@ const MCQTest = () => {
 
                         {/* Question Text */}
                         <div className="prose dark:prose-invert max-w-none select-none pointer-events-none">
-                                <MathText text={activeQuestion.question} className="text-lg md:text-xl font-semibold leading-relaxed text-text" as="h2" />
+                            <MathText text={activeQuestion.question} className="text-lg md:text-xl font-semibold leading-relaxed text-text" as="h2" />
                         </div>
 
                         {/* Optional Image */}
@@ -1401,18 +1398,7 @@ const MCQTest = () => {
                             <div className="mt-4 pt-4 border-t border-neutral-200 dark:border-neutral-700/80 space-y-2">
                                 <div className="flex justify-between items-center">
                                     <label className="text-xs md:text-sm font-semibold text-text flex items-center gap-1.5">
-                                        {isAiEvaluationMode ? (
-                                            <>
-                                                <Sparkles className="w-4 h-4 text-primary shrink-0" />
-                                                <span>Explain Your Answer & Reasoning</span>
-                                                <span className="text-[10px] bg-primary/20 text-primary font-extrabold uppercase px-1.5 py-0.5 rounded tracking-wider">AI Evaluated</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Key className="w-4 h-4 text-primary shrink-0" />
-                                                <span>Explain Your Answer & Reasoning</span>
-                                            </>
-                                        )}
+                                        <span>Explain Your Answer & Reasoning</span>
                                         <span className="text-red-500 font-bold">*</span>
                                     </label>
                                     <span className={cn(
@@ -1427,7 +1413,7 @@ const MCQTest = () => {
                                 <textarea
                                     value={explanations[currentQuestion] || ''}
                                     onChange={(e) => handleExplanationChange(e.target.value)}
-                                    placeholder={isAiEvaluationMode ? "Explain why your answer is correct. AI will analyze your reasoning and assign marks..." : "Type your explanation here..."}
+                                    placeholder="Explain why your answer is correct..."
                                     rows={3}
                                     className={cn(
                                         "w-full bg-background border-2 rounded-xl p-3 text-sm focus:outline-none transition-all resize-y text-text placeholder:text-muted/60",
@@ -1436,15 +1422,8 @@ const MCQTest = () => {
                                             : "border-neutral-200 dark:border-neutral-700 focus:border-primary"
                                     )}
                                 />
-                                <p className="text-[11px] text-muted flex items-center gap-1.5">
-                                    {isAiEvaluationMode ? (
-                                        <>
-                                            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0 inline" />
-                                            <span>AI Reason Engine will evaluate your explanation upon test submission and award full or half marks based on accuracy and reasoning depth.</span>
-                                        </>
-                                    ) : (
-                                        <span>* A minimum of 20 characters explanation is required for this question before moving to the next question.</span>
-                                    )}
+                                <p className="text-[11px] text-muted">
+                                    * A minimum of {isAiEvaluationMode ? 15 : 20} characters is required for this explanation.
                                 </p>
                             </div>
                         )}

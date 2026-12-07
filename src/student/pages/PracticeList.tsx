@@ -4,7 +4,7 @@ import { Card } from '../../shared/components/Card';
 import { Button } from '../../shared/components/Button';
 import { useAuth } from '../../shared/context/AuthContext';
 import { supabase } from '../../lib/supabase';
-import { BookOpen, ArrowRight, Trash2, AlertCircle, ArrowLeft } from 'lucide-react';
+import { ArrowRight, Trash2, AlertCircle, ArrowLeft } from 'lucide-react';
 
 const PracticeList = () => {
     const navigate = useNavigate();
@@ -101,9 +101,6 @@ const PracticeList = () => {
 
             {practiceItems.length === 0 ? (
                 <div className="text-center py-20 bg-surface/50 rounded-3xl border border-white/5 border-dashed">
-                    <div className="w-16 h-16 rounded-2xl bg-surface-highlight flex items-center justify-center mx-auto mb-6 shadow-inner">
-                        <BookOpen className="w-8 h-8 text-muted opacity-50" />
-                    </div>
                     <h3 className="text-xl font-medium text-text mb-2">No practice items yet</h3>
                     <p className="text-muted mb-6">Explore courses and add them to your practice list.</p>
                     <Button onClick={() => navigate('/')} variant="primary">

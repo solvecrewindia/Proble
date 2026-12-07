@@ -1,14 +1,7 @@
-﻿import React from 'react';
+import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-    LayoutDashboard,
-    BarChart2,
-    Globe,
-    Lock,
-    User,
-    LogOut,
-    X,
-    Radio
+    LogOut
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { useAuth } from '../../context/AuthContext';
@@ -23,11 +16,10 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     const navigate = useNavigate();
 
     const navItems = [
-        { icon: LayoutDashboard, label: 'Dashboard', to: '/faculty/dashboard' },
-        { icon: BarChart2, label: 'Analytics', to: '/faculty/analytics' },
-        { icon: Globe, label: 'Global Tests', to: '/faculty/global' },
-        { icon: Lock, label: 'Master Tests', to: '/faculty/master' },
-        { icon: Radio, label: 'Live Tests', to: '/faculty/live' },
+        { label: 'Dashboard', to: '/faculty/dashboard' },
+        // { label: 'Global Tests', to: '/faculty/global' },
+        { label: 'Master Tests', to: '/faculty/master' },
+        { label: 'Live Tests', to: '/faculty/live' },
     ];
 
     return (
@@ -56,7 +48,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                                 )
                             }
                         >
-                            <item.icon className="mr-3 h-5 w-5" />
                             {item.label}
                         </NavLink>
                     ))}

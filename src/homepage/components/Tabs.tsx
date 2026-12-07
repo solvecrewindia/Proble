@@ -13,7 +13,7 @@ const Tabs: React.FC<TabsProps> = ({ activeTab, setActiveTab }) => {
         { id: 'srm', label: 'SRMIST' },
         { id: 'course', label: 'COURSE' },
         { id: 'placement', label: 'PLACEMENT' },
-        { id: 'global', label: 'GLOBAL' },
+        // { id: 'global', label: 'GLOBAL' },
     ];
 
     return (

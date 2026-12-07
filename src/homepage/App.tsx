@@ -113,7 +113,16 @@ function App({ searchQuery = '' }: AppProps) {
           };
         });
 
-        setCourses([...mappedModules, ...mappedQuizzes]);
+        const combined = [...mappedModules, ...mappedQuizzes];
+        combined.sort((a, b) => {
+          const aPinned = a.title.trim().toLowerCase() === 'placement race 2026';
+          const bPinned = b.title.trim().toLowerCase() === 'placement race 2026';
+          if (aPinned && !bPinned) return -1;
+          if (!aPinned && bPinned) return 1;
+          return 0;
+        });
+
+        setCourses(combined);
       } catch (err) {
         console.error('Error fetching data:', err);
         setCourses([]);

@@ -9,11 +9,11 @@ import {
     BarElement,
     PointElement,
     LineElement,
+    Filler,
     Title,
     Tooltip,
     Legend,
 } from 'chart.js';
-import { TrendingUp, Users, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 ChartJS.register(
@@ -22,6 +22,7 @@ ChartJS.register(
     BarElement,
     PointElement,
     LineElement,
+    Filler,
     Title,
     Tooltip,
     Legend
@@ -108,19 +109,30 @@ export default function Analytics() {
                 growth: {
                     labels: growthLabels,
                     datasets: [{
-                        label: 'Total Attempts',
+                        label: 'Attempts',
                         data: growthValues,
-                        borderColor: 'rgb(0, 199, 230)',
-                        backgroundColor: 'rgba(0, 199, 230, 0.5)',
+                        borderColor: '#0097b2',
+                        backgroundColor: 'rgba(0, 151, 178, 0.12)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#0097b2',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
                         tension: 0.4,
                     }]
                 },
                 engagement: {
                     labels: quizLabels,
                     datasets: [{
-                        label: 'Avg Score (%)',
-                        data: quizValues,
-                        backgroundColor: 'rgba(0, 199, 230, 0.8)',
+                        label: 'Avg Score',
+                        data: quizValues.map(v => Math.round(v * 10) / 10),
+                        backgroundColor: 'rgba(0, 151, 178, 0.85)',
+                        hoverBackgroundColor: '#0097b2',
+                        borderRadius: 6,
+                        borderSkipped: false,
+                        maxBarThickness: 42,
                     }]
                 }
             });
@@ -129,15 +141,77 @@ export default function Analytics() {
         };
 
         fetchData();
-    }, []);
+    }, [contextUser?.id]);
 
-    const options = {
+    const commonPlugins = {
+        legend: { display: false },
+        tooltip: {
+            backgroundColor: '#0f172a',
+            titleColor: '#f8fafc',
+            bodyColor: '#e2e8f0',
+            padding: 10,
+            cornerRadius: 8,
+            displayColors: false,
+        },
+    };
+
+    const lineOptions = {
         responsive: true,
+        maintainAspectRatio: false,
+        plugins: commonPlugins,
+        scales: {
+            x: {
+                grid: { display: false },
+                border: { display: false },
+                ticks: { color: '#94a3b8', font: { size: 12 } },
+            },
+            y: {
+                beginAtZero: true,
+                grid: { color: 'rgba(148, 163, 184, 0.15)' },
+                border: { display: false },
+                ticks: { color: '#94a3b8', font: { size: 12 }, precision: 0 },
+            },
+        },
+    };
+
+    const barOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
         plugins: {
-            legend: { position: 'top' as const },
+            ...commonPlugins,
+            tooltip: {
+                ...commonPlugins.tooltip,
+                callbacks: {
+                    label: (ctx: any) => `Avg Score: ${ctx.parsed.y}%`,
+                },
+            },
         },
         scales: {
-            y: { beginAtZero: true },
+            x: {
+                grid: { display: false },
+                border: { display: false },
+                ticks: {
+                    color: '#94a3b8',
+                    font: { size: 12 },
+                    maxRotation: 0,
+                    callback: function (this: any, value: any) {
+                        const label = this.getLabelForValue(value) || '';
+                        return label.length > 14 ? `${label.slice(0, 14)}…` : label;
+                    },
+                },
+            },
+            y: {
+                beginAtZero: true,
+                max: 100,
+                grid: { color: 'rgba(148, 163, 184, 0.15)' },
+                border: { display: false },
+                ticks: {
+                    color: '#94a3b8',
+                    font: { size: 12 },
+                    stepSize: 25,
+                    callback: (value: any) => `${value}%`,
+                },
+            },
         },
     };
 
@@ -146,43 +220,28 @@ export default function Analytics() {
     return (
         <div className="space-y-6">
             <div>
-                <h1 className="text-2xl font-bold text-text">Teacher Analytics</h1>
+                <h1 className="text-2xl font-bold text-text">Dashboard</h1>
                 <p className="text-muted">Overview of your performance and student engagement.</p>
             </div>
 
             {/* Key Metrics */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 <Card className="bg-surface border-neutral-300 dark:border-neutral-600">
-                    <CardContent className="p-6 flex items-center gap-4">
-                        <div className="p-3 bg-blue-100 rounded-full text-blue-600 dark:bg-blue-900/30 dark:text-blue-400">
-                            <Users className="h-6 w-6" />
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted">Total Students</p>
-                            <h3 className="text-2xl font-bold text-text">{metrics.totalStudents}</h3>
-                        </div>
+                    <CardContent className="p-6">
+                        <p className="text-sm text-muted">Total Students</p>
+                        <h3 className="text-2xl font-bold text-text mt-1">{metrics.totalStudents}</h3>
                     </CardContent>
                 </Card>
                 <Card className="bg-surface border-neutral-300 dark:border-neutral-600">
-                    <CardContent className="p-6 flex items-center gap-4">
-                        <div className="p-3 bg-yellow-100 rounded-full text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400">
-                            <Star className="h-6 w-6" />
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted">Average Score</p>
-                            <h3 className="text-2xl font-bold text-text">{metrics.avgScore.toFixed(1)}%</h3>
-                        </div>
+                    <CardContent className="p-6">
+                        <p className="text-sm text-muted">Average Score</p>
+                        <h3 className="text-2xl font-bold text-text mt-1">{metrics.avgScore.toFixed(1)}%</h3>
                     </CardContent>
                 </Card>
                 <Card className="bg-surface border-neutral-300 dark:border-neutral-600">
-                    <CardContent className="p-6 flex items-center gap-4">
-                        <div className="p-3 bg-green-100 rounded-full text-green-600 dark:bg-green-900/30 dark:text-green-400">
-                            <TrendingUp className="h-6 w-6" />
-                        </div>
-                        <div>
-                            <p className="text-sm text-muted">Total Attempts</p>
-                            <h3 className="text-2xl font-bold text-text">{metrics.totalAttempts}</h3>
-                        </div>
+                    <CardContent className="p-6">
+                        <p className="text-sm text-muted">Total Attempts</p>
+                        <h3 className="text-2xl font-bold text-text mt-1">{metrics.totalAttempts}</h3>
                     </CardContent>
                 </Card>
             </div>
@@ -194,7 +253,9 @@ export default function Analytics() {
                         <CardTitle className="text-text">Assessment Activity</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <Line data={graphData.growth} options={options} />
+                        <div className="h-64">
+                            <Line data={graphData.growth} options={lineOptions} />
+                        </div>
                     </CardContent>
                 </Card>
 
@@ -203,7 +264,9 @@ export default function Analytics() {
                         <CardTitle className="text-text">Quiz Performance</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <Bar data={graphData.engagement} options={options} />
+                        <div className="h-64">
+                            <Bar data={graphData.engagement} options={barOptions} />
+                        </div>
                     </CardContent>
                 </Card>
             </div>
